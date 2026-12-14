@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>يروح قلبيي ❤️</title>
+  <!-- خطوط جوجل العربية (Cairo & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --pink-light: #fff0f6;
+      --pink-mid: #ffd6e7;
+      --pink-deep: #ffc2dc;
+      --accent: #ec4899;
+      --accent-dark: #db2777;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(160deg, #fff0f6 0%, #ffe0ee 48%, #ffc2dc 100%);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: #4a1533;
+    }
+
+    /* خلفية القلوب والفراشات الطائرة */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -50px;
+      opacity: 0.65;
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.2));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(18px) rotate(12deg) scale(1);
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-14px) rotate(-10deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* انيميشن الاهتزاز عند الباسورد الغلط أو امتلاء مقياس الحب */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    /* نبض لطيف */
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .animate-pulse-slow {
+      animation: gentlePulse 1.8s ease-in-out infinite;
+    }
+
+    /* حركة اليد فوق كارت الخربشة */
+    @keyframes scratchHint {
+      0%, 100% { transform: translate(-18px, -8px) rotate(-10deg) scale(1); }
+      50% { transform: translate(18px, 8px) rotate(12deg) scale(1.12); }
+    }
+
+    .animate-scratch-hand {
+      animation: scratchHint 1.4s ease-in-out infinite;
+    }
+
+    /* قلوب متطايرة عند الضغط */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 22px;
+      animation: burstFly 1s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.35);
+      }
+    }
+
+    /* شريط لاصق فوق الصور البولارويد */
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 84px;
+      height: 24px;
+      background: rgba(244, 114, 182, 0.35);
+      backdrop-filter: blur(2px);
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(219, 39, 119, 0.12);
+      z-index: 10;
+    }
+
+    /* شريط التمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff0f6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f472b6;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- خلفية القلوب والفراشات المتحركة -->
+  <div id="floatingBg" class="floating-bg" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. شاشة القفل (Password Lock Screen)
+  ========================================================== -->
+  <section id="lockScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4 transition-opacity duration-500">
+    <div class="relative w-full max-w-[380px] flex flex-col items-center">
+      <!-- شكل القلب الكبير في الخلفية -->
+      <div class="relative w-full aspect-square flex items-center justify-center">
+        <svg viewBox="0 0 200 185" class="w-full h-full drop-shadow-[0_20px_35px_rgba(236,72,153,0.28)]" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="bigHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.92" />
+              <stop offset="50%" stop-color="#f472b6" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#ec4899" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <path d="M100 178 C100 178 12 122 12 62 C12 28 38 6 68 6 C85 6 95 16 100 26 C105 16 115 6 132 6 C162 6 188 28 188 62 C188 122 100 178 100 178 Z" fill="url(#bigHeartGrad)" />
+        </svg>
+
+        <!-- الصورة الدائرية في أعلى القلب -->
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full p-1 bg-white/90 shadow-lg ring-4 ring-pink-200/70 overflow-hidden">
+          <img id="lockAvatar" alt="صورتنا" class="w-full h-full object-cover rounded-full" />
+        </div>
+
+        <!-- محتوى القفل داخل القلب -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pt-8 text-center">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm">جاهزة؟؟</h1>
+          <p class="text-xs sm:text-sm text-pink-100 font-medium tracking-wider mt-0.5 mb-4">my everything</p>
+
+          <div class="w-full text-left mb-1">
+            <label for="passwordInput" class="text-[11px] font-bold text-white/95 tracking-wide pl-1">Password</label>
+          </div>
+
+          <input
+            id="passwordInput"
+            type="password"
+            autocomplete="off"
+            placeholder="password"
+            class="w-full py-2.5 px-4 rounded-2xl bg-white/95 text-pink-900 placeholder-pink-300 text-center font-bold text-base shadow-inner focus:outline-none focus:ring-4 focus:ring-pink-300/70 transition"
+          />
+
+          <p id="passwordError" class="text-xs font-bold text-white bg-rose-600/80 px-3 py-1 rounded-full mt-2 hidden">
+            غلط يانور عيني، جربي تاني 🥺
+          </p>
+
+          <button
+            id="unlockBtn"
+            type="button"
+            class="mt-3 w-full py-2.5 px-6 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 hover:from-pink-700 hover:to-rose-600 active:scale-95 text-white font-extrabold text-base shadow-lg shadow-pink-700/30 transition cursor-pointer"
+          >
+            Unlock
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. شاشة الفخ ("بتحبيني؟")
+  ========================================================== -->
+  <section id="trapScreen" class="hidden fixed inset-0 z-20 flex items-center justify-center p-4 transition-opacity duration-500">
+    <!-- الكارت الأساسي في المنتصف -->
+    <button
+      id="yesLoveBtn"
+      type="button"
+      class="relative z-10 w-52 h-52 sm:w-56 sm:h-56 rounded-3xl bg-white/90 backdrop-blur-md shadow-[0_20px_50px_rgba(236,72,153,0.25)] border border-pink-100 flex flex-col items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer"
+    >
+      <span class="text-6xl animate-pulse-slow select-none">💗</span>
+      <span class="text-2xl font-extrabold text-pink-700">بتحبيني؟</span>
+      <span class="text-xs font-semibold text-pink-400">دوسي هنا ❤️</span>
+    </button>
+
+    <!-- الزرار الهارب -->
+    <button
+      id="noLoveBtn"
+      type="button"
+      style="top: 68%; left: 50%; transform: translate(-50%, -50%);"
+      class="fixed z-20 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md shadow-lg border border-pink-200 flex items-center gap-2 text-pink-800 font-bold text-sm sm:text-base transition-all duration-200 ease-out cursor-pointer select-none"
+    >
+      <span id="noLoveEmoji" class="text-xl">🥺</span>
+      <span id="noLoveText">مش بتحبيني؟</span>
+    </button>
+  </section>
+
+  <!-- =========================================================
+       3. الصفحة الرئيسية الرومانسية
+  ========================================================== -->
+  <main id="mainPage" class="hidden relative z-10 w-full max-w-[460px] mx-auto px-4 pt-10 pb-36 transition-opacity duration-700">
+
+    <!-- (أ) الهيدر الترحيبي -->
+    <header class="flex flex-col items-center text-center mb-10">
+      <div class="relative mb-5">
+        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-pink-500 via-rose-400 to-pink-300 shadow-[0_12px_35px_rgba(236,72,153,0.35)]">
+          <img id="heroAvatar" alt="صورة حبيبتي" class="w-full h-full object-cover rounded-full bg-pink-50" />
+        </div>
+        <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white text-pink-600 font-extrabold text-xs px-4 py-1 rounded-full shadow-md border border-pink-100 whitespace-nowrap">
+          بحبك ❤️
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-pink-700 mt-2 tracking-tight">
+        يروح قلبيي ❤️
+      </h1>
+      <p class="text-sm sm:text-base font-semibold text-pink-900/75 mt-2 max-w-xs leading-relaxed">
+        الهديه دي ليكي وبس ونفضل نضيف كل الي بينا هنا
+      </p>
+    </header>
+
+    <!-- (ب) العداد المباشر ("بدايتنا ❤️") -->
+    <section class="mb-8 text-center">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-pink-700 mb-4">بدايتنا ❤️</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-3" dir="ltr">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl py-3.5 px-2 shadow-[0_8px_24px_rgba(236,72,153,0.14)] border border-pink-100">
+          <div id="countDays" class="text-2xl sm:text-3xl font-black text-pink-600 tabular-nums">0</div>
+          <div class="text-xs font-bold text-pink-400 mt-1">يوم</div>
+        </div>
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl py-3.5 px-2 shadow-[0_8px_24px_rgba(236,72,153,0.14)] border border-pink-100">
+          <div id="countHours" class="text-2xl sm:text-3xl font-black text-pink-600 tabular-nums">00</div>
+          <div class="text-xs font-bold text-pink-400 mt-1">ساعة</div>
+        </div>
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl py-3.5 px-2 shadow-[0_8px_24px_rgba(236,72,153,0.14)] border border-pink-100">
+          <div id="countMinutes" class="text-2xl sm:text-3xl font-black text-pink-600 tabular-nums">00</div>
+          <div class="text-xs font-bold text-pink-400 mt-1">دقيقة</div>
+        </div>
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl py-3.5 px-2 shadow-[0_8px_24px_rgba(236,72,153,0.14)] border border-pink-100">
+          <div id="countSeconds" class="text-2xl sm:text-3xl font-black text-pink-600 tabular-nums">00</div>
+          <div class="text-xs font-bold text-pink-400 mt-1">ثانية</div>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold text-pink-800/75 mt-3">
+        كل ثانيه بتعدي وانا ديما بفكر فيكي
+      </p>
+    </section>
+
+    <!-- (ج) كروت التواريخ المميزة -->
+    <section id="milestonesContainer" class="space-y-3 mb-12">
+      <!-- يتم ملؤها ديناميكياً من CONFIG -->
+    </section>
+
+    <!-- (د) ألبوم الصور البولارويد (4 صور) -->
+    <section id="galleryContainer" class="flex flex-col items-center gap-8 mb-12">
+      <!-- يتم ملؤها ديناميكياً من CONFIG -->
+    </section>
+
+    <!-- (هـ) كارت الخربشة التفاعلي (Scratch Card) -->
+    <section class="mb-12">
+      <div class="relative w-full rounded-3xl bg-white/95 shadow-[0_14px_35px_rgba(236,72,153,0.2)] border-2 border-pink-200 overflow-hidden min-h-[260px] flex items-center justify-center p-6 text-center">
+        <!-- الرسالة المخفية تحت الخربشة -->
+        <div id="secretMessageBox" class="select-none">
+          <h3 class="text-2xl font-black text-pink-600 mb-3">يروح قلبيي ❤️</h3>
+          <p id="secretMessageText" class="text-sm sm:text-base font-bold text-pink-950/90 leading-loose"></p>
+        </div>
+
+        <!-- طبقة الكانفاس القابلة للخربشة -->
+        <canvas
+          id="scratchCanvas"
+          class="absolute inset-0 w-full h-full cursor-pointer touch-none transition-opacity duration-700"
+        ></canvas>
+
+        <!-- مؤشر اليد المتحرك قبل بدء الخربشة -->
+        <div id="scratchOverlayHint" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-white drop-shadow">
+          <span class="text-4xl animate-scratch-hand">👆</span>
+          <span class="text-xs font-extrabold bg-pink-600/75 px-3 py-1 rounded-full backdrop-blur-xs">
+            امسحي هنا بصابعك عشان تشوفي رسالتي ❤️
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- (و) مقياس الحب التفاعلي -->
+    <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-[0_14px_35px_rgba(236,72,153,0.18)] border border-pink-100 text-center">
+      <div class="text-3xl mb-1 animate-bounce">💗</div>
+      <h2 class="text-xl sm:text-2xl font-black text-pink-700 mb-4">
+        عايزه تعرفي بحبك قد ايه؟
+      </h2>
+
+      <button
+        id="loveMeterBtn"
+        type="button"
+        class="mx-auto my-2 w-24 h-24 rounded-full bg-pink-50 hover:bg-pink-100 active:scale-90 flex items-center justify-center shadow-inner border-2 border-pink-200 transition-transform duration-150 cursor-pointer"
+        aria-label="اضغطي لقياس الحب"
+      >
+        <span id="loveMeterHeart" class="text-5xl transition-transform duration-200">💖</span>
+      </button>
+
+      <!-- شريط التقدم -->
+      <div id="loveBarWrapper" class="w-full h-4 bg-pink-100 rounded-full overflow-hidden mt-4 p-0.5 shadow-inner">
+        <div
+          id="loveBarFill"
+          style="width: 0%;"
+          class="h-full rounded-full bg-gradient-to-r from-pink-400 via-rose-500 to-pink-600 transition-all duration-300"
+        ></div>
+      </div>
+
+      <p id="loveMeterMsg" class="text-sm sm:text-base font-extrabold text-pink-700 mt-3 min-h-[28px]">
+        دوسي على القلب ❤️
+      </p>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       4. مشغل الأغاني الثابت أسفل الشاشة
+  ========================================================== -->
+  <div id="musicPlayerBar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[440px] bg-white/90 backdrop-blur-lg rounded-3xl px-3.5 py-2.5 shadow-[0_12px_35px_rgba(219,39,119,0.28)] border border-pink-200/80">
+    <div class="flex items-center justify-between gap-3">
+      <!-- أزرار التحكم (يمين في RTL) -->
+      <div class="flex items-center gap-1.5">
+        <button id="prevSongBtn" type="button" class="w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 flex items-center justify-center active:scale-90 transition cursor-pointer" title="السابقة">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+
+        <button id="playPauseBtn" type="button" class="w-11 h-11 rounded-full bg-gradient-to-tr from-pink-600 to-rose-400 text-white flex items-center justify-center shadow-md shadow-pink-500/30 active:scale-90 transition cursor-pointer" title="تشغيل / إيقاف">
+          <!-- أيقونة التشغيل -->
+          <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <!-- أيقونة الإيقاف المؤقت -->
+          <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <button id="nextSongBtn" type="button" class="w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 flex items-center justify-center active:scale-90 transition cursor-pointer" title="التالية">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+
+      <!-- اسم الأغنية وشريط التقدم -->
+      <div class="flex-1 min-w-0 text-left" dir="ltr">
+        <div class="flex items-center justify-between text-xs font-extrabold text-pink-800 mb-1">
+          <span id="trackCounter" class="text-[11px] text-pink-400 font-bold">1 / 2</span>
+          <span id="songTitle" class="truncate max-w-[165px]" dir="rtl">ومفيش الا عنيك ❣️</span>
+        </div>
+        <div id="audioProgressWrap" class="w-full h-1.5 bg-pink-100 rounded-full overflow-hidden cursor-pointer">
+          <div id="audioProgressBar" style="width: 0%;" class="h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full transition-all duration-150"></div>
+        </div>
+        <div class="flex justify-between text-[10px] font-bold text-pink-400 mt-0.5 tabular-nums">
+          <span id="currentTimeLabel">0:00</span>
+          <span id="durationLabel">0:00</span>
+        </div>
+      </div>
+
+      <!-- صورة مصغرة دائرية للأغنية -->
+      <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-pink-500 to-rose-300 shrink-0 shadow">
+        <img id="playerCover" alt="غلاف الأغنية" class="w-full h-full object-cover rounded-full" />
+      </div>
+    </div>
+  </div>
+
+  <!-- عنصر الصوت المخفي -->
+  <audio id="bgAudio" preload="metadata"></audio>
+
+  <script>
+    /* =====================================================================
+       إعدادات الصفحة — تقدر تعدل أي حاجة هنا بسهولة (الصور، الأغاني، التواريخ)
+       ===================================================================== */
+    const CONFIG = {
+      // الباسورد اللي بيفتح الصفحة (مش بيفرق حروف كبيرة أو صغيرة)
+      password: "nouran",
+
+      // تاريخ بدايتكم (سنة - شهر - يوم) لحساب العداد بالثانية
+      startDate: "2026-03-20T00:00:00",
+
+      // مسار الصورة الرئيسية (حط صورة بنفس الاسم جنب الملف أو غير الاسم هنا)
+      avatarImage: "avatar.jpg",
+
+      // الـ 3 تواريخ المميزة
+      milestones: [
+        { title: "فاكره يوم ما قولتلك بحبك", date: "2026-03-20" },
+        { title: "أول خروجه سوا", date: "2026-04-10" },
+        { title: "يوم مميز لينا فاكراه؟", date: "2026-06-15" }
+      ],
+
+      // الـ 4 صور في الألبوم (حط صوركم بنفس الأسماء جنب الملف)
+      gallery: [
+        {
+          src: "photo1.jpg",
+          caption: "أول خروجه لينا فاكره؟",
+          date: "2026-04-10",
+          emojiAfter: "😍"
+        },
+        {
+          src: "photo2.jpg",
+          caption: "أحلى ضحكة في الدنيا",
+          date: "2026-05-12",
+          emojiAfter: "🥰"
+        },
+        {
+          src: "photo3.jpg",
+          caption: "كل لحظة معاكي جنة",
+          date: "2026-07-04",
+          emojiAfter: "💖"
+        },
+        {
+          src: "photo4.jpg",
+          caption: "ربنا يخليكي ليا ياحلى نونو",
+          date: "2026-09-18",
+          emojiAfter: ""
+        }
+      ],
+
+      // الرسالة السرية جوا كارت الخربشة
+      secretMessage: "ياروح قلبي ❤ عايز اقولك انك اغلي ما ليا في الدنيا والله بحبك قد حبد الدنيا دي كلها انتي بنتي وصحبتي وحبيبتي وامي ومراتي  وكل حاجة ليا في الدنيا دي انتي جنتي بحب فيكي كل حاجه ضحكتك ليا كلامنا هزرنا حته خنقنا بحبه معاكي🥺 كل حاجة فيكي تتعشك ياحلي نونو في الدنيا",
+
+      // قائمة الأغاني (حط ملفات mp3 بنفس الأسماء جنب الملف)
+      songs: [
+        { title: "ومفيش الا عنيك ❣️", src: "song1.mp3" },
+        { title: "يا حبيبي 💖", src: "song2.mp3" }
+      ]
+    };
+
+    /* =====================================================================
+       صور بديلة جمالية (SVG Data URI) تشتغل تلقائياً لو لسه محطتش صوركم
+       ===================================================================== */
+    function createFallbackSVG(label, subtitle, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="500" fill="url(#g)"/>
+          <circle cx="250" cy="210" r="95" fill="rgba(255,255,255,0.28)"/>
+          <text x="250" y="232" font-size="86" text-anchor="middle" fill="#ffffff">❤️</text>
+          <text x="250" y="355" font-family="sans-serif" font-weight="bold" font-size="28" text-anchor="middle" fill="#ffffff">${label}</text>
+          <text x="250" y="395" font-family="sans-serif" font-size="18" text-anchor="middle" fill="rgba(255,255,255,0.88)">${subtitle}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function setImageWithFallback(imgEl, primarySrc, fallbackTitle, fallbackSub) {
+      imgEl.src = primarySrc;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = createFallbackSVG(fallbackTitle, fallbackSub, "#f9a8d4", "#ec4899");
+      };
+    }
+
+    /* =====================================================================
+       1. توليد الخلفية المتحركة (قلوب وفراشات وردية)
+       ===================================================================== */
+    function initFloatingBackground() {
+      const container = document.getElementById("floatingBg");
+      const icons = ["💗", "🦋", "💖", "💕", "🌸", "🦋", "💓"];
+      const count = 22;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "float-item";
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${Math.random() * 96}%`;
+        span.style.fontSize = `${16 + Math.random() * 18}px`;
+        span.style.animationDuration = `${9 + Math.random() * 10}s`;
+        span.style.animationDelay = `${-Math.random() * 12}s`;
+        container.appendChild(span);
+      }
+    }
+
+    /* =====================================================================
+       تأثير انفجار قلوب صغيرة عند الضغط
+       ===================================================================== */
+    function spawnHeartBurst(x, y, count = 12) {
+      const emojis = ["❤️", "💖", "💗", "💕", "🥰"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+        const dist = 55 + Math.random() * 85;
+        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * dist - 30}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    /* =====================================================================
+       2. منطق شاشة الباسورد
+       ===================================================================== */
+    const lockScreen = document.getElementById("lockScreen");
+    const trapScreen = document.getElementById("trapScreen");
+    const mainPage = document.getElementById("mainPage");
+    const passwordInput = document.getElementById("passwordInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passwordError = document.getElementById("passwordError");
+
+    function checkPassword() {
+      const entered = passwordInput.value.trim().toLowerCase();
+      if (entered === CONFIG.password.toLowerCase()) {
+        passwordError.classList.add("hidden");
+        const rect = unlockBtn.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+
+        lockScreen.style.opacity = "0";
+        setTimeout(() => {
+          lockScreen.classList.add("hidden");
+          trapScreen.classList.remove("hidden");
+          trapScreen.style.opacity = "0";
+          requestAnimationFrame(() => {
+            trapScreen.style.opacity = "1";
+          });
+        }, 420);
+      } else {
+        passwordError.classList.remove("hidden");
+        passwordInput.classList.remove("animate-shake");
+        void passwordInput.offsetWidth; // إعادة تشغيل الأنيميشن
+        passwordInput.classList.add("animate-shake");
+        passwordInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    /* =====================================================================
+       3. منطق شاشة الفخ ("بتحبيني؟" والزرار الهارب)
+       ===================================================================== */
+    const yesLoveBtn = document.getElementById("yesLoveBtn");
+    const noLoveBtn = document.getElementById("noLoveBtn");
+    const noLoveEmoji = document.getElementById("noLoveEmoji");
+    const noLoveText = document.getElementById("noLoveText");
+
+    const runawayStates = [
+      { emoji: "😢", text: "مش بتحبيني؟" },
+      { emoji: "😱", text: "إيه ده بتحاولي تدوسي؟" },
+      { emoji: "😭", text: "مستحيل أسيبك تدوسي!" },
+      { emoji: "💔", text: "هزعل منك والله!" },
+      { emoji: "🥺", text: "دوسي على بتحبيني يلا!" }
+    ];
+    let runawayIdx = 0;
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      runawayIdx = (runawayIdx + 1) % runawayStates.length;
+      noLoveEmoji.textContent = runawayStates[runawayIdx].emoji;
+      noLoveText.textContent = runawayStates[runawayIdx].text;
+
+      const btnRect = noLoveBtn.getBoundingClientRect();
+      const yesRect = yesLoveBtn.getBoundingClientRect();
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - btnRect.width - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnRect.height - pad);
+
+      let newX, newY;
+      let attempts = 0;
+      do {
+        newX = pad + Math.random() * (maxX - pad);
+        newY = pad + Math.random() * (maxY - pad);
+        attempts++;
+      } while (
+        attempts < 15 &&
+        newX + btnRect.width > yesRect.left - 15 &&
+        newX < yesRect.right + 15 &&
+        newY + btnRect.height > yesRect.top - 15 &&
+        newY < yesRect.bottom + 15
+      );
+
+      noLoveBtn.style.transform = "none";
+      noLoveBtn.style.left = `${newX}px`;
+      noLoveBtn.style.top = `${newY}px`;
+    }
+
+    noLoveBtn.addEventListener("mouseenter", dodgeNoButton);
+    noLoveBtn.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    noLoveBtn.addEventListener("click", dodgeNoButton);
+
+    yesLoveBtn.addEventListener("click", (e) => {
+      spawnHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 24);
+      trapScreen.style.opacity = "0";
+
+      setTimeout(() => {
+        trapScreen.classList.add("hidden");
+        mainPage.classList.remove("hidden");
+        document.getElementById("musicPlayerBar").classList.remove("hidden");
+
+        // تهيئة كانفاس الخربشة بعد ظهور الصفحة الرئيسية بأبعادها الحقيقية
+        setupScratchCard();
+        // بدء تشغيل الموسيقى تلقائياً عند الدخول
+        startMusicPlayback();
+      }, 420);
+    });
+
+    /* =====================================================================
+       4. العداد المباشر من تاريخ 20-03-2026
+       ===================================================================== */
+    function updateLiveCounter() {
+      const start = new Date(CONFIG.startDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countDays").textContent = days;
+      document.getElementById("countHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("countMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("countSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    /* =====================================================================
+       5. بناء كروت التواريخ وألبوم الصور البولارويد
+       ===================================================================== */
+    function renderMilestonesAndGallery() {
+      // التواريخ المميزة
+      const milestonesWrap = document.getElementById("milestonesContainer");
+      milestonesWrap.innerHTML = CONFIG.milestones.map((item) => `
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3.5 shadow-[0_6px_20px_rgba(236,72,153,0.12)] border border-pink-100 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+            </span>
+            <span class="font-bold text-sm sm:text-base text-pink-900 truncate">${item.title}</span>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-pink-100/80 text-pink-600 font-extrabold text-xs shrink-0 tabular-nums" dir="ltr">
+            📅 ${item.date}
+          </span>
+        </div>
+      `).join("");
+
+      // ألبوم الصور البولارويد
+      const galleryWrap = document.getElementById("galleryContainer");
+      const tilts = ["-2deg", "2deg", "-1.5deg", "2deg"];
+
+      galleryWrap.innerHTML = CONFIG.gallery.map((photo, idx) => `
+        <div class="w-full flex flex-col items-center">
+          <article
+            style="transform: rotate(${tilts[idx % tilts.length]});"
+            class="relative w-[88%] sm:w-[82%] bg-white p-3.5 pb-5 rounded-xl shadow-[0_14px_32px_rgba(219,39,119,0.18)] border border-pink-100 transition-transform duration-300 hover:rotate-0 hover:scale-[1.02]"
+          >
+            <div class="washi-tape"></div>
+            <div class="w-full aspect-[4/4.3] rounded-lg overflow-hidden bg-pink-50">
+              <img id="galleryImg_${idx}" alt="${photo.caption}" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-center mt-3.5">
+              <p class="font-extrabold text-base text-pink-900">${photo.caption}</p>
+              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-pink-50 text-pink-500 font-bold text-xs tabular-nums" dir="ltr">
+                ${photo.date}
+              </span>
+            </div>
+          </article>
+          ${photo.emojiAfter ? `<div class="text-2xl mt-5 select-none animate-pulse-slow">${photo.emojiAfter}</div>` : ""}
+        </div>
+      `).join("");
+
+      // ربط الصور مع الـ Fallback التلقائي
+      CONFIG.gallery.forEach((photo, idx) => {
+        const imgEl = document.getElementById(`galleryImg_${idx}`);
+        setImageWithFallback(imgEl, photo.src, `ذكرى #${idx + 1}`, photo.date);
+      });
+    }
+
+    /* =====================================================================
+       6. كارت الخربشة التفاعلي (HTML5 Canvas Scratch Card)
+       ===================================================================== */
+    let scratchCompleted = false;
+
+    function setupScratchCard() {
+      const canvas = document.getElementById("scratchCanvas");
+      const hint = document.getElementById("scratchOverlayHint");
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      // رسم طبقة التغطية الوردية مع خطوط هندسية بيضاء
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#f472b6");
+      grad.addColorStop(0.5, "#ec4899");
+      grad.addColorStop(1, "#db2777");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      // خطوط خربشة هندسية بيضاء خفيفة
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 28; i++) {
+        ctx.beginPath();
+        const x1 = Math.random() * rect.width;
+        const y1 = Math.random() * rect.height;
+        const x2 = x1 + (Math.random() - 0.5) * 140;
+        const y2 = y1 + (Math.random() - 0.5) * 140;
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      let isDrawing = false;
+      let moveCounter = 0;
+
+      function getPos(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - bounds.left,
+          y: clientY - bounds.top
+        };
+      }
+
+      function scratchAt(pos) {
+        if (scratchCompleted) return;
+        hint.style.opacity = "0";
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        moveCounter++;
+        if (moveCounter % 12 === 0) {
+          checkScratchProgress(ctx, canvas.width, canvas.height, canvas);
+        }
+      }
+
+      canvas.addEventListener("mousedown", (e) => {
+        isDrawing = true;
+        scratchAt(getPos(e));
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (isDrawing) scratchAt(getPos(e));
+      });
+      window.addEventListener("mouseup", () => {
+        isDrawing = false;
+      });
+
+      canvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        scratchAt(getPos(e));
+      }, { passive: false });
+
+      canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        if (isDrawing) scratchAt(getPos(e));
+      }, { passive: false });
+
+      canvas.addEventListener("touchend", () => {
+        isDrawing = false;
+      });
+    }
+
+    function checkScratchProgress(ctx, w, h, canvas) {
+      if (scratchCompleted) return;
+      const imageData = ctx.getImageData(0, 0, w, h).data;
+      let transparentPixels = 0;
+      const step = 16; // فحص عينة سريعة للأداء السلس على الموبايل
+      const totalSampled = imageData.length / (4 * step);
+
+      for (let i = 3; i < imageData.length; i += 4 * step) {
+        if (imageData[i] < 128) transparentPixels++;
+      }
+
+      if (transparentPixels / totalSampled > 0.45) {
+        scratchCompleted = true;
+        canvas.style.opacity = "0";
+        const rect = canvas.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+        setTimeout(() => {
+          canvas.style.display = "none";
+        }, 700);
+      }
+    }
+
+    /* =====================================================================
+       7. مقياس الحب التفاعلي ("عايزه تعرفي بحبك قد ايه؟")
+       ===================================================================== */
+    let loveProgress = 0;
+    const loveLevels = {
+      0: "دوسي على القلب ❤️",
+      20: "بحبك أوي 💕",
+      40: "لا لا بحبك أوي 🥰",
+      60: "مهما اقولك بحبك قد ايه مش هخلص بجد بحبك 💖",
+      80: "حبي ليكي ملوش حدود 🥺❤️",
+      100: "العداد باظ 😍 حبي ليكي مش بيخلص 😍"
+    };
+
+    const loveMeterBtn = document.getElementById("loveMeterBtn");
+    const loveMeterHeart = document.getElementById("loveMeterHeart");
+    const loveBarFill = document.getElementById("loveBarFill");
+    const loveBarWrapper = document.getElementById("loveBarWrapper");
+    const loveMeterMsg = document.getElementById("loveMeterMsg");
+
+    loveMeterBtn.addEventListener("click", (e) => {
+      if (loveProgress < 100) {
+        loveProgress = Math.min(100, loveProgress + 20);
+      } else {
+        // لو وصل 100% وداس تاني يعمل نبضة واحتفال إضافي
+        loveProgress = 100;
+      }
+
+      loveBarFill.style.width = `${loveProgress}%`;
+      loveMeterMsg.textContent = loveLevels[loveProgress];
+      loveMeterHeart.style.transform = `scale(${1 + loveProgress / 250})`;
+
+      const rect = loveMeterBtn.getBoundingClientRect();
+      spawnHeartBurst(
+        e.clientX || rect.left + rect.width / 2,
+        e.clientY || rect.top + rect.height / 2,
+        loveProgress === 100 ? 22 : 8
+      );
+
+      if (loveProgress === 100) {
+        loveBarWrapper.classList.remove("animate-shake");
+        void loveBarWrapper.offsetWidth;
+        loveBarWrapper.classList.add("animate-shake");
+      }
+    });
+
+    /* =====================================================================
+       8. مشغل الأغاني + نغمة رومانسية بديلة (Web Audio) لو مفيش ملف mp3 لسه
+       ===================================================================== */
+    const audioEl = document.getElementById("bgAudio");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const prevSongBtn = document.getElementById("prevSongBtn");
+    const nextSongBtn = document.getElementById("nextSongBtn");
+    const songTitleEl = document.getElementById("songTitle");
+    const trackCounterEl = document.getElementById("trackCounter");
+    const audioProgressBar = document.getElementById("audioProgressBar");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const durationLabel = document.getElementById("durationLabel");
+
+    let currentTrack = 0;
+    let isPlaying = false;
+    let usingSynthFallback = false;
+    let synthInterval = null;
+    let audioCtx = null;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updatePlayIcons(playing) {
+      isPlaying = playing;
+      if (playing) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+      } else {
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+      }
+    }
+
+    // نغمة بيانو/ماريمبا هادئة مدمجة لو ملفات mp3 مش موجودة لسه
+    function startRomanticChimeFallback() {
+      stopRomanticChimeFallback();
+      usingSynthFallback = true;
+      durationLabel.textContent = "0:30";
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+      let step = 0;
+
+      const playNote = () => {
+        if (!isPlaying) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.76);
+
+          step++;
+          const fakeSec = step % 30;
+          currentTimeLabel.textContent = formatTime(fakeSec);
+          audioProgressBar.style.width = `${(fakeSec / 30) * 100}%`;
+        } catch (_) {}
+      };
+
+      playNote();
+      synthInterval = setInterval(playNote, 800);
+    }
+
+    function stopRomanticChimeFallback() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrack = (index + CONFIG.songs.length) % CONFIG.songs.length;
+      const song = CONFIG.songs[currentTrack];
+      songTitleEl.textContent = song.title;
+      trackCounterEl.textContent = `${currentTrack + 1} / ${CONFIG.songs.length}`;
+      audioProgressBar.style.width = "0%";
+      currentTimeLabel.textContent = "0:00";
+      durationLabel.textContent = "0:00";
+
+      usingSynthFallback = false;
+      stopRomanticChimeFallback();
+      audioEl.src = song.src;
+      audioEl.load();
+
+      if (autoPlay) {
+        startMusicPlayback();
+      }
+    }
+
+    function startMusicPlayback() {
+      updatePlayIcons(true);
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // في حالة عدم وجود ملف mp3 محلي، يتم تشغيل النغمة الرومانسية المدمجة
+          startRomanticChimeFallback();
+        });
+      }
+    }
+
+    function pauseMusicPlayback() {
+      updatePlayIcons(false);
+      audioEl.pause();
+      stopRomanticChimeFallback();
+    }
+
+    audioEl.addEventListener("error", () => {
+      if (isPlaying) {
+        startRomanticChimeFallback();
+      }
+    });
+
+    audioEl.addEventListener("timeupdate", () => {
+      if (usingSynthFallback) return;
+      currentTimeLabel.textContent = formatTime(audioEl.currentTime);
+      durationLabel.textContent = formatTime(audioEl.duration);
+      if (audioEl.duration) {
+        audioProgressBar.style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      loadTrack(currentTrack + 1, true);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pauseMusicPlayback();
+      } else {
+        startMusicPlayback();
+      }
+    });
+
+    nextSongBtn.addEventListener("click", () => loadTrack(currentTrack + 1, isPlaying));
+    prevSongBtn.addEventListener("click", () => loadTrack(currentTrack - 1, isPlaying));
+
+    /* =====================================================================
+       تشغيل كل شيء عند تحميل الصفحة
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      initFloatingBackground();
+
+      // تعيين الصور الأساسية مع الـ Fallback
+      setImageWithFallback(document.getElementById("lockAvatar"), CONFIG.avatarImage, "نوران ❤️", "my everything");
+      setImageWithFallback(document.getElementById("heroAvatar"), CONFIG.avatarImage, "نوران ❤️", "يروح قلبي");
+      setImageWithFallback(document.getElementById("playerCover"), CONFIG.avatarImage, "🎵", "أغنيتنا");
+
+      // نص الرسالة السرية
+      document.getElementById("secretMessageText").textContent = CONFIG.secretMessage;
+
+      // تشغيل العداد وتحديثه كل ثانية
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+
+      // بناء التواريخ والألبوم
+      renderMilestonesAndGallery();
+
+      // تجهيز أول أغنية في المشغل
+      loadTrack(0, false);
+    });
+  </script>
+</body>
+</html>
